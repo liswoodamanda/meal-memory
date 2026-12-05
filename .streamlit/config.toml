@@ -1,0 +1,25 @@
+# AI attribution: Theme drafted with assistance from OpenAI ChatGPT.
+
+[theme]
+base = "light"
+primaryColor = "#743C57"
+backgroundColor = "#FBF7F2"
+secondaryBackgroundColor = "#F0E8E1"
+textColor = "#30262B"
+font = "sans serif"
+borderColor = "#DFD2C9"
+baseRadius = "large"
+buttonRadius = "full"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#EEE3DA"
+secondaryBackgroundColor = "#FBF7F2"
+textColor = "#30262B"
+primaryColor = "#743C57"
+
+[server]
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false

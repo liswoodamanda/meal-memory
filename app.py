@@ -63,11 +63,90 @@ def show_recipe(recipe):
 
 store = MealStore(PROJECT_ROOT / "storage")
 
-st.title("🍽️ Meal Memory")
-st.write("Remember the meal. Find a recipe. Make it again.")
-st.caption(
-    "Personal prototype: this running app uses one meal collection. "
-    "It does not provide separate user accounts."
+
+st.markdown(
+    """
+    <style>
+    .mm-hero {
+        background: linear-gradient(120deg, #F1DED5 0%, #F4E8DE 55%, #E9E5D8 100%);
+        border: 1px solid #DDC9BD;
+        border-radius: 26px;
+        padding: clamp(24px, 5vw, 46px);
+        margin: 8px 0 30px;
+        box-shadow: 0 12px 35px rgba(71, 42, 49, 0.05);
+    }
+    .mm-eyebrow {
+        color: #743C57;
+        font-size: 0.73rem;
+        font-weight: 700;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+    .mm-brand {
+        color: #492A38;
+        font-family: Georgia, serif;
+        font-size: clamp(2.8rem, 7vw, 4.5rem);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.055em;
+        margin-bottom: 18px;
+    }
+    .mm-tagline {
+        color: #493C40;
+        font-size: 1.18rem;
+        line-height: 1.55;
+        max-width: 540px;
+        margin: 0 0 12px;
+    }
+    .mm-description {
+        color: #67575E;
+        font-size: 0.96rem;
+        line-height: 1.65;
+        max-width: 540px;
+        margin: 0;
+    }
+    .mm-steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 26px;
+    }
+    .mm-step {
+        color: #60374B;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(116, 60, 87, 0.15);
+        border-radius: 999px;
+        padding: 7px 13px;
+        font-size: 0.8rem;
+    }
+    </style>
+
+    <div class="mm-hero">
+        <div class="mm-eyebrow">Your personal food journal</div>
+        <div class="mm-brand">Meal Memory</div>
+        <p class="mm-tagline">
+            A meal worth remembering.<br>
+            A recipe worth making again.
+        </p>
+        <p class="mm-description">
+            Turn your food photos into a collection of dishes,
+            recipes, and little notes for next time.
+        </p>
+        <div class="mm-steps">
+            <span class="mm-step">01 · Capture a meal</span>
+            <span class="mm-step">02 · Find a recipe</span>
+            <span class="mm-step">03 · Keep the memory</span>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.sidebar.markdown("### Your recipe journal")
+st.sidebar.caption(
+    "Save the dishes you love and the details you want to remember. "
+    "Your collection is stored on this computer."
 )
 
 page = st.sidebar.radio(
@@ -158,7 +237,8 @@ if page == "Add a meal":
                 max_chars=300,
             )
             confirm = st.form_submit_button(
-                "Confirm dish and find recipes"
+                "Confirm dish and find recipes",
+                type="primary",
             )
 
         if confirm:
@@ -223,6 +303,7 @@ if page == "Add a meal":
                 )
                 save = st.form_submit_button(
                     "Save meal",
+                    type="primary",
                     disabled=draft["saved_id"] is not None,
                 )
 
