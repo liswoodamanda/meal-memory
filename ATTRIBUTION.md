@@ -88,6 +88,16 @@ Recipe text may contain incomplete instructions or corrupted quantities.
 Original source identifiers and URLs are retained internally; dataset
 URLs are not displayed as recipe buttons because tested links were outdated.
 
+## Notebook Cleanup Assistance
+
+ChatGPT assisted with reorganizing the three notebooks for review: removing
+source-file generation and patching cells, replacing Duke-specific project
+paths with repository discovery, adding opt-in experiment flags, removing the
+obsolete interactive recipe-grading workflow, and loading committed evidence
+for default review. The original experiment outputs and plots were retained.
+The final retrieval-audit summary was checked against the committed judgments.
+This cleanup did not train a new model or collect new relevance judgments.
+
 ## Pretrained Models
 
 ### EfficientNet-B0

@@ -183,6 +183,30 @@ by the prepared collection.
 - `docs/results/`: saved experiment tables, metrics, and figures
 - `ATTRIBUTION.md`: AI assistance, data, model, and library attribution
 
-The application does not require running these notebooks. Training notebooks
-contain Duke-specific paths and development cells; adapt those paths and
-review cells before attempting experimental reproduction.
+The application does not require running these notebooks. To open them locally,
+install JupyterLab in your activated environment if needed:
+
+```bash
+python -m pip install jupyterlab
+python -m jupyterlab
+```
+
+Each notebook finds the repository from its current directory. Leave its
+experiment flag set to `False` to review saved evidence with Run All:
+
+- Notebook 01: `RUN_TRAINING = False` displays split counts, training curves,
+  and experiment comparisons without training or requiring checkpoints.
+- Notebook 02: `RUN_RECIPE_EXPERIMENTS = False` displays preparation summaries
+  and verifies the final retrieval audit from committed judgments. No new
+  grading, raw recipe CSV, or embedding-model download is needed.
+- Notebook 03: `RUN_IMAGE_EVALUATION = False` reviews saved predictions and
+  metrics and regenerates the confusion matrix without model inference.
+
+Review mode does not write to project files. The original saved experiment
+outputs and photo grids are retained; image grids can only be regenerated when
+Food-101 is installed. Optional experiment cells retain the training and
+retrieval methods, with prerequisites explained at the top of each notebook.
+Use a separate experimental checkout and unused output paths for training
+reproduction. Model evaluation rechecks write to
+`docs/results/notebook_recheck/` rather than the application's committed
+threshold and test-result files.
