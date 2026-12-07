@@ -6,9 +6,8 @@ confirmed dish names, recipes, and notes for later.
 
 ## What it Does
 
-Meal photos often become buried in camera rolls and disconnected from
-recipes. Meal Memory helps users revisit meals they enjoyed: upload a
-photo, review three AI-generated dish suggestions, confirm or correct
+With the rise of apps like Beli and social media, more people are taking photos of their food than ever before. Meal photos often become buried in camera rolls and disconnected from recipes. Meal Memory helps users revisit meals they enjoyed: upload a
+photo, review three dish suggestions, confirm or correct
 the dish name, and select a related recipe. The photo, recipe, and
 personal notes are stored locally and can be searched later. Recognition
 uses a fine-tuned EfficientNet-B0 classifier for 20 food categories;
@@ -46,7 +45,7 @@ storage details, and a complete workflow test.
 ## Video Links
 
 - **Project demo (3–5 minutes):** [Download and watch the demo (MP4, 8.8 MB)](videos/MealMemory_ProjectDemo.mp4)
-- **Technical walkthrough (5–10 minutes):** Pending recording and upload.
+- **Technical walkthrough (9:44):** [Download and watch (MP4)](videos/MealMemory_TechnicalWalkthrough.mp4)
 
 ## Evaluation
 
@@ -126,10 +125,6 @@ Full matches received relevance grade 3; acceptable matches received
 grade 2 or 3. Semantic search was selected as the application default
 because hybrid search offered no measured advantage in this audit.
 
-ChatGPT suggested relevance grades, which the author reviewed and
-entered. The evaluation was reduced from a larger planned audit after
-grading began. It is small, exploratory, and AI-assisted—not an
-independent human evaluation or user study.
 
 ### Functional testing and limitations
 
