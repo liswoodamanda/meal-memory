@@ -1,0 +1,93 @@
+{
+  "description": "Descriptive model configuration; runtime loads review_threshold.json and the checkpoint via src/inference.py.",
+  "architecture": "efficientnet_b0",
+  "checkpoint": "checkpoints/efficientnet_augmented_v1/best.pt",
+  "checkpoint_sha256": "98eb57c665da7fe31407357247d9a208b343729030a117652b270ff025f47a83",
+  "selected_epoch": 5,
+  "classes": [
+    "apple_pie",
+    "caesar_salad",
+    "cheesecake",
+    "chocolate_cake",
+    "french_toast",
+    "fried_rice",
+    "grilled_cheese_sandwich",
+    "hamburger",
+    "lasagna",
+    "macaroni_and_cheese",
+    "omelette",
+    "pancakes",
+    "pizza",
+    "ramen",
+    "risotto",
+    "spaghetti_bolognese",
+    "spaghetti_carbonara",
+    "sushi",
+    "tacos",
+    "waffles"
+  ],
+  "class_to_idx": {
+    "apple_pie": 0,
+    "caesar_salad": 1,
+    "cheesecake": 2,
+    "chocolate_cake": 3,
+    "french_toast": 4,
+    "fried_rice": 5,
+    "grilled_cheese_sandwich": 6,
+    "hamburger": 7,
+    "lasagna": 8,
+    "macaroni_and_cheese": 9,
+    "omelette": 10,
+    "pancakes": 11,
+    "pizza": 12,
+    "ramen": 13,
+    "risotto": 14,
+    "spaghetti_bolognese": 15,
+    "spaghetti_carbonara": 16,
+    "sushi": 17,
+    "tacos": 18,
+    "waffles": 19
+  },
+  "training_config": {
+    "model": "efficientnet_b0",
+    "initial_checkpoint": "checkpoints/efficientnet_frozen_v1/best.pt",
+    "backbone": "last_two_feature_blocks_unfrozen",
+    "batch_norm": "fixed_running_statistics",
+    "augmentation": true,
+    "augmentation_policy": {
+      "random_resized_crop": {
+        "size": 224,
+        "scale": [
+          0.8,
+          1.0
+        ],
+        "ratio": [
+          0.75,
+          1.3333333333333333
+        ],
+        "interpolation": "bicubic"
+      },
+      "horizontal_flip_probability": 0.5,
+      "rotation_degrees": 10,
+      "rotation_fill": 0,
+      "color_jitter": {
+        "brightness": 0.15,
+        "contrast": 0.15,
+        "saturation": 0.15
+      }
+    },
+    "loss": "cross_entropy",
+    "backbone_learning_rate": 3e-05,
+    "classifier_learning_rate": 0.0001,
+    "batch_size": 32,
+    "max_epochs": 5,
+    "patience": null,
+    "seed": 386
+  },
+  "inference_preprocessing": "torchvision.models.EfficientNet_B0_Weights.DEFAULT.transforms()",
+  "runtime_loader": "src/inference.py:FoodRecognizer",
+  "review_settings": "docs/results/review_threshold.json",
+  "application_device": "cpu",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384
+}

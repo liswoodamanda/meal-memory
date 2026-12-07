@@ -229,6 +229,9 @@ def main():
     if set(classes) != set(PATTERNS):
         raise ValueError("Food categories differ from preparation rules.")
 
+    if not args.csv.is_file():
+        parser.error(f"Recipe CSV not found: {args.csv}. See SETUP.md step 4.")
+
     if args.csv.stat().st_size != 2_294_981_083:
         raise ValueError(
             "CSV size differs from the source used for this project. "

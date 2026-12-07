@@ -69,6 +69,8 @@ Review and accept the dataset's terms, including its restriction to
 noncommercial research and educational use. The raw recipe corpus is
 not included in this repository.
 
+Create the destination directory first (`mkdir -p data/raw` on macOS/Linux;
+`New-Item -ItemType Directory -Force data/raw` in PowerShell).
 Extract the downloaded CSV if necessary. Place the complete CSV at:
 
 ```text

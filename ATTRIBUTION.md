@@ -137,3 +137,11 @@ Consult the model card for its authorship, training sources, and license.
 
 Dependency versions are recorded in requirements.txt. Refer to each
 library or model's own license; this document does not replace those terms.
+
+## Final Review Assistance
+
+ChatGPT assisted with checking committed result consistency, reviewing notebook
+review-mode execution, clarifying evidence locations and evaluation caveats,
+documenting the existing model configuration, improving the missing-CSV error,
+and revising the self-assessment evidence pointers. No new model training or
+relevance judgments were performed during this review.

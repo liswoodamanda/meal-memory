@@ -6,7 +6,7 @@ confirmed dish names, recipes, and notes for later.
 
 ## What it Does
 
-With the rise of apps like Beli and social media, more people are taking photos of their food than ever before. Meal photos often become buried in camera rolls and disconnected from recipes. Meal Memory helps users revisit meals they enjoyed: upload a
+Meal photos can become buried in camera rolls and disconnected from recipes. Meal Memory helps users revisit meals they enjoyed: upload a
 photo, review three dish suggestions, confirm or correct
 the dish name, and select a related recipe. The photo, recipe, and
 personal notes are stored locally and can be searched later. Recognition
@@ -28,6 +28,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
+Create the input directory with `mkdir -p data/raw` (macOS/Linux).
 Obtain RecipeNLG through its official download process and place the
 complete CSV at `data/raw/full_dataset_complete.csv`. Review and accept
 the dataset terms before use.
@@ -48,6 +49,9 @@ storage details, and a complete workflow test.
 - **Technical walkthrough (9:44):** [Download and watch (MP4)](videos/MealMemory_TechnicalWalkthrough.mp4)
 
 ## Evaluation
+
+Model configuration and checkpoint locations are documented in
+[models/README.md](models/README.md).
 
 ### Food recognition
 
@@ -125,6 +129,10 @@ Full matches received relevance grade 3; acceptable matches received
 grade 2 or 3. Semantic search was selected as the application default
 because hybrid search offered no measured advantage in this audit.
 
+The queries and relevance grades were developed with ChatGPT assistance;
+Amanda reviewed and entered the grades. The audit was reduced from a larger
+planned evaluation after grading began. It is exploratory, not an independent
+human evaluation or user study; see [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ### Functional testing and limitations
 
@@ -143,6 +151,8 @@ Non-food detection has not been evaluated.
 
 This is a personal application with one local collection per instance.
 It does not provide separate user accounts or public hosting.
+
+![Held-out test confusion matrix for the 20 supported food categories](docs/results/image_test_confusion_matrix.png)
 
 ## Individual Contributions
 
