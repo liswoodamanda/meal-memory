@@ -20,19 +20,16 @@ AI-assisted code includes:
 - The Streamlit application and its inference, retrieval, and storage modules.
 
 Amanda executed and tested the code, inspected outputs, entered evaluation
-judgments, and made project decisions with AI assistance. Relevant source
+judgments, and made project decisions. Relevant source
 files and notebook cells also contain AI-attribution comments or docstrings.
 
 ### Debugging and Verification
 
 Development required:
 - Identifying an incomplete recipe CSV upload by comparing file sizes.
-- Correcting notebook paths that reverted to the incomplete dataset.
 - Rebuilding recipe documents and embeddings with matching ordering.
-- Resolving missing imports after notebook-session restarts.
 - Configuring remote access for the initial Duke-hosted prototype.
 - Moving inference to an Apple Silicon Mac and verifying CPU execution.
-- Removing outdated dataset recipe-link buttons from the interface.
 - Verifying photo upload, recipe retrieval, saving, searching, and persistence
   after stopping and restarting the application.
 
