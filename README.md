@@ -45,7 +45,7 @@ storage details, and a complete workflow test.
 
 ## Video Links
 
-- **Project demo (3–5 minutes):** [Watch the demo](videos/MealMemory_ProjectDemo.mp4)
+- **Project demo (3–5 minutes):** [Download and watch the demo (MP4, 8.8 MB)](videos/MealMemory_ProjectDemo.mp4)
 - **Technical walkthrough (5–10 minutes):** Pending recording and upload.
 
 ## Evaluation
