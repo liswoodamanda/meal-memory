@@ -17,8 +17,7 @@ including high-confidence predictions.
 
 ## Quick Start
 
-Python 3.11 is recommended. The application runs locally on CPU;
-no GPU, Duke account, paid API, or model retraining is required.
+Python 3.11 is recommended. The image classifier was trained and fine-tuned using CUDA GPU acceleration on Duke Open OnDemand. The finished application runs locally on CPU using the saved model, so users do not need a GPU, Duke account, paid API, or model retraining.
 
 ```bash
 git clone https://github.com/liswoodamanda/meal-memory.git
